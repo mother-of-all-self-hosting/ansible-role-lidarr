@@ -88,8 +88,8 @@
     lidarr_restart_necessary: >-
       {{
         lidarr_support_files_result.changed | default(false)
-        or lidarr_systemd_service_result.changed | default(false)
         or lidarr_container_image_pull_result_ansible_module.changed | default(false)
         or lidarr_container_image_pull_result_command.changed | default(false)
+        or lidarr_systemd_service_result.changed | default(false)
         or lidarr_container_stale | bool
       }}
