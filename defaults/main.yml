@@ -233,7 +233,7 @@ lidarr_container_cleanup_command: |
   echo "Failed to remove stale container {{ lidarr_identifier }} after {{ lidarr_container_cleanup_timeout_seconds }} attempts" >&2;
   exit 1
 
-lidarr_arch: amd64
+lidarr_architecture: amd64
 
 # Specify the timezone
 lidarr_environment_variables_tz: UTC

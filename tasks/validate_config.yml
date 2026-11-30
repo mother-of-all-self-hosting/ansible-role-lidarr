@@ -13,6 +13,7 @@
       Please change your configuration to rename the variable (`{{ item.old }}` -> `{{ item.new }}`).
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
+    - { "old": "lidarr_arch", "new": "lidarr_architecture" }
     - { "old": "lidarr_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
 
 - name: Fail if required Lidarr settings not defined
@@ -27,9 +28,9 @@
 - name: Fail if Lidarr architecture is not supported
   ansible.builtin.fail:
     msg: >-
-      Your configuration specifies a CPU architecture (`{{ lidarr_arch }}`) which is not currently supported.
+      Your configuration specifies a CPU architecture (`{{ lidarr_architecture }}`) which is not currently supported.
       This Lidarr role also does not support self-building yet, so it's not possible to make use of it.
-  when: "lidarr_arch not in ['amd64', 'arm64']"
+  when: "lidarr_architecture not in ['amd64', 'arm64']"
 
 - name: Run if Traefik is enabled
   when: lidarr_container_labels_traefik_enabled | bool
