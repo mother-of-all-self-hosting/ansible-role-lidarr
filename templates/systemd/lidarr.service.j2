@@ -51,7 +51,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for arg in lidarr_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
-      {{ lidarr_container_image }} \
+      {{ lidarr_container_image_self_build_name if lidarr_container_image_self_build else lidarr_container_image }} \
       {% for arg in lidarr_process_extra_arguments %}
       {{ arg }} \
       {% endfor %}

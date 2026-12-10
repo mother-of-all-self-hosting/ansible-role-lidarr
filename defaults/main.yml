@@ -21,6 +21,8 @@ lidarr_data_path: "{{ lidarr_base_path }}/data"
 # renovate: datasource=docker depName=ghcr.io/linuxserver/lidarr
 lidarr_version: 3.1.6.5079-ls52
 
+lidarr_architecture: amd64
+
 lidarr_uid: ""
 lidarr_gid: ""
 
@@ -39,6 +41,13 @@ lidarr_container_image_tag: "{{ lidarr_version }}"
 lidarr_container_image_registry_prefix: "{{ lidarr_container_image_registry_prefix_upstream }}"
 lidarr_container_image_registry_prefix_upstream: "{{ lidarr_container_image_registry_prefix_upstream_default }}"
 lidarr_container_image_registry_prefix_upstream_default: ghcr.io/
+
+lidarr_container_image_self_build: false
+lidarr_container_image_self_build_name: "linuxserver/lidarr:{{ lidarr_container_image_self_build_repo_version }}"
+lidarr_container_image_self_build_repo: "https://github.com/linuxserver/docker-lidarr.git"
+lidarr_container_image_self_build_repo_version: "master"
+lidarr_container_image_self_build_src_files_path: "{{ lidarr_base_path }}/docker-src"
+lidarr_container_image_self_build_dockerfile: "{{ 'Dockerfile' if lidarr_architecture == 'amd64' else 'Dockerfile.aarch64' }}"  # arm32 is not supported
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 lidarr_container_network: "{{ lidarr_identifier }}"
@@ -232,8 +241,6 @@ lidarr_container_cleanup_command: |
   done;
   echo "Failed to remove stale container {{ lidarr_identifier }} after {{ lidarr_container_cleanup_timeout_seconds }} attempts" >&2;
   exit 1
-
-lidarr_architecture: amd64
 
 # Specify the timezone
 lidarr_environment_variables_tz: UTC
