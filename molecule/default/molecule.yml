@@ -97,7 +97,7 @@ provisioner:
         lidarr_container_extra_arguments:
           - "--label=mash.molecule.extra-argument=set-by-the-role"
 
-        # Neither the role's default of Etc/UTC nor the test host's zone, so
+        # Neither the role's default of UTC nor the test host's zone, so
         # that the timezone the container ends up in can only have come from
         # templates/env.j2.
         lidarr_environment_variables_tz: Asia/Tokyo
